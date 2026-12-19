@@ -1,0 +1,23 @@
+[project]
+name = "janitor-macos"
+version = "0.1.0"
+description = "Reclaim disk space from developer caches and review idle Git worktrees."
+requires-python = ">=3.12"
+license = "MIT"
+dependencies = ["typer>=0.29.5,<1", "rich>=13"]
+
+[project.scripts]
+janitor = "janitor.cli:main"
+
+[build-system]
+requires = ["uv_build>=0.9,<0.12"]
+build-backend = "uv_build"
+
+[tool.uv.build-backend]
+module-name = "janitor"
+
+[dependency-groups]
+dev = ["pytest>=8", "ruff", "ty"]
+
+[tool.ruff.lint]
+extend-select = ["I"]
